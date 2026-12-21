@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vialix — Renkli Top Sıralama Bulmaca Oyunu</title>
+  <meta name="description" content="Vialix: Renkli topları sırala, zihnini dinlendir. Zorunlu reklam yok; reklamlar yalnızca sen istersen!" />
+  <style>
+    :root {
+      --bg-dark: #0B1221;
+      --bg-indigo: #1C1A42;
+      --card: rgba(22, 32, 54, 0.86);
+      --border: rgba(56, 189, 248, 0.22);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --accent: #38BDF8;
+      --green: #10B981;
+      --amber: #F59E0B;
+      --purple: #A855F7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(56, 189, 248, 0.14), transparent 40%),
+        radial-gradient(circle at 12% 35%, rgba(168, 85, 247, 0.14), transparent 42%),
+        radial-gradient(circle at 85% 85%, rgba(16, 185, 129, 0.10), transparent 38%),
+        linear-gradient(180deg, var(--bg-indigo) 0%, var(--bg-dark) 55%, #070C17 100%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+    }
+
+    header.hero {
+      text-align: center;
+      padding: 36px 16px 28px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #BAE6FD;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 999px;
+      padding: 5px 14px;
+      margin-bottom: 18px;
+    }
+
+    .tubes-art {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 7vw, 3.6rem);
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      color: #FFFFFF;
+      text-shadow: 0 8px 30px rgba(56, 189, 248, 0.25);
+    }
+
+    .tagline {
+      margin-top: 8px;
+      font-size: 1.08rem;
+      color: #CBD5E1;
+      font-weight: 500;
+    }
+
+    .hero-actions {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 11px 22px;
+      border-radius: 12px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #10B981, #059669);
+      color: #052E16;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin: 22px 0 42px;
+    }
+
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .feature-icon {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    .feature-card h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+      color: #F1F5F9;
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    section.privacy-card {
+      background: var(--card);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 20px;
+      padding: 26px 24px;
+    }
+
+    .privacy-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .privacy-header h2 {
+      font-size: 1.35rem;
+      color: #FFFFFF;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #082F49;
+    }
+
+    .meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .policy-content h3 {
+      font-size: 1.02rem;
+      color: #E2E8F0;
+      margin: 18px 0 6px;
+    }
+
+    .policy-content p,
+    .policy-content li {
+      font-size: 0.94rem;
+      color: #CBD5E1;
+      margin-bottom: 8px;
+    }
+
+    .policy-content ul {
+      padding-left: 20px;
+    }
+
+    .policy-content a {
+      color: #7DD3FC;
+      text-decoration: underline;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: #93C5FD;
+      text-decoration: none;
+    }
+
+    @keyframes floatBall {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .float-ball {
+      animation: floatBall 2.4s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="badge">Munferit Game · Android</div>
+
+      <div class="tubes-art" aria-hidden="true">
+        <svg width="210" height="145" viewBox="0 0 210 145" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="redBall" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#FF9AA8"/>
+              <stop offset="65%" stop-color="#FF4D6A"/>
+              <stop offset="100%" stop-color="#C81E45"/>
+            </radialGradient>
+            <radialGradient id="yellowBall" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#FFF3A1"/>
+              <stop offset="65%" stop-color="#FFB830"/>
+              <stop offset="100%" stop-color="#C97A0A"/>
+            </radialGradient>
+            <radialGradient id="blueBall" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#9BE7FF"/>
+              <stop offset="65%" stop-color="#29C5FF"/>
+              <stop offset="100%" stop-color="#0284C7"/>
+            </radialGradient>
+            <radialGradient id="greenBall" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#A7F3D0"/>
+              <stop offset="65%" stop-color="#27D980"/>
+              <stop offset="100%" stop-color="#047857"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Floating Ball -->
+          <g class="float-ball">
+            <circle cx="105" cy="18" r="11" fill="url(#blueBall)"/>
+            <ellipse cx="101" cy="14" rx="4" ry="2.2" fill="white" fill-opacity="0.65" transform="rotate(-25 101 14)"/>
+          </g>
+
+          <!-- Left Tube (Completed Red) -->
+          <rect x="33" y="42" width="38" height="8" rx="4" fill="#FF4D6A" stroke="#FF9AA8" stroke-width="1.5"/>
+          <path d="M36 50V116C36 125.941 44.059 134 54 134C63.941 134 72 125.941 72 116V50" fill="rgba(255,77,106,0.12)" stroke="#FF9AA8" stroke-width="2"/>
+          <circle cx="54" cy="118" r="11" fill="url(#redBall)"/>
+          <circle cx="54" cy="95" r="11" fill="url(#redBall)"/>
+          <circle cx="54" cy="72" r="11" fill="url(#redBall)"/>
+
+          <!-- Center Tube -->
+          <rect x="86" y="45" width="38" height="5" rx="2.5" fill="rgba(226,232,240,0.18)" stroke="rgba(226,232,240,0.5)" stroke-width="1.5"/>
+          <path d="M89 50V116C89 125.941 97.059 134 107 134C116.941 134 125 125.941 125 116V50" fill="rgba(255,255,255,0.05)" stroke="rgba(226,232,240,0.45)" stroke-width="2"/>
+          <circle cx="107" cy="118" r="11" fill="url(#yellowBall)"/>
+          <circle cx="107" cy="95" r="11" fill="url(#greenBall)"/>
+          <circle cx="107" cy="72" r="11" fill="url(#blueBall)"/>
+
+          <!-- Right Tube -->
+          <rect x="139" y="45" width="38" height="5" rx="2.5" fill="rgba(226,232,240,0.18)" stroke="rgba(226,232,240,0.5)" stroke-width="1.5"/>
+          <path d="M142 50V116C142 125.941 150.059 134 160 134C169.941 134 178 125.941 178 116V50" fill="rgba(255,255,255,0.05)" stroke="rgba(226,232,240,0.45)" stroke-width="2"/>
+          <circle cx="160" cy="118" r="11" fill="url(#greenBall)"/>
+          <circle cx="160" cy="95" r="11" fill="url(#yellowBall)"/>
+          <circle cx="160" cy="72" r="11" fill="url(#redBall)"/>
+        </svg>
+      </div>
+
+      <h1>VIALIX</h1>
+      <p class="tagline">Renkleri Sırala · Zihnini Dinlendir</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#privacy">Gizlilik Politikası</a>
+        <a class="btn btn-secondary" href="#privacy" onclick="setLang('en')">Privacy Policy (EN)</a>
+      </div>
+    </header>
+
+    <div class="features">
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>Çözülebilir Bölümler</h3>
+        <p>Tek dokunuşla akıcı kontroller ve her zaman çözülebilir şekilde üretilen renkli top bulmacaları.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🚫</div>
+        <h3>Zorunlu Reklam Yok</h3>
+        <p>Reklamlar yalnızca sen ekstra güçlendirme hakkı kazanmak için kendi isteğinle dokunduğunda gösterilir.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔮</div>
+        <h3>Gizemli &amp; Yılbaşı Modu</h3>
+        <p>Kapalı renkli Gizemli Bonus bölümleri ve kar yağışlı özel Yılbaşı temasıyla keyfini katla.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>Hesapsız &amp; Yerel Kayıt</h3>
+        <p>Üyelik gerekmez, mikrofon veya gereksiz izin istenmez. Oyun ilerlemen yalnızca cihazında saklanır.</p>
+      </div>
+    </div>
+
+    <section id="privacy" class="privacy-card">
+      <div class="privacy-header">
+        <h2 id="policy-title">Gizlilik Politikası</h2>
+        <div class="lang-toggle" role="tablist" aria-label="Dil / Language">
+          <button id="btn-tr" class="lang-btn active" type="button" onclick="setLang('tr')">Türkçe</button>
+          <button id="btn-en" class="lang-btn" type="button" onclick="setLang('en')">English</button>
+        </div>
+      </div>
+
+      <p class="meta">
+        <strong>Vialix</strong> (<code>com.munferitgame.vialix</code>) · <strong>Munferit Game</strong><br />
+        <span id="meta-date">Son güncelleme: 21 Aralık 2026</span>
+      </p>
+
+      <div id="policy-tr" class="policy-content">
+        <h3>1. Genel Bilgi</h3>
+        <p><strong>Vialix</strong>, Munferit Game tarafından geliştirilen bir renkli top sıralama bulmaca oyunudur. Gizliliğinize saygı duyuyoruz ve oyun deneyimi için yalnızca gerekli olan asgari veri işleme süreçlerini kullanıyoruz.</p>
+
+        <h3>2. Toplanan ve Yerel Olarak Saklanan Veriler</h3>
+        <ul>
+          <li><strong>Oyun İlerlemesi ve Ayarlar (Yalnızca Cihazda):</strong> Seviye ilerlemeniz, puanlarınız, güçlendirme (Geri Al, Karıştır, Ek Tüp) haklarınız, ses/titreşim tercihleriniz ve tema seçiminiz yalnızca cihazınızın yerel hafızasında (<code>AsyncStorage</code>) saklanır. Bu veriler sunucularımıza gönderilmez.</li>
+          <li><strong>Hesap ve Hassas İzin Yok:</strong> Vialix üyelik, giriş, ad, e-posta, telefon numarası, hassas konum veya mikrofon erişimi istemez ve toplamaz.</li>
+        </ul>
+
+        <h3>3. Reklamlar ve Üçüncü Taraf Hizmetleri (Google AdMob)</h3>
+        <p>Vialix, kullanıcının isteğe bağlı olarak güçlendirme kazanmak için izlediği <strong>ödüllü videoları (rewarded ads)</strong> sunmak amacıyla <strong>Google AdMob</strong> kullanır. Google AdMob, reklamların sunulması, sahtekarlığın önlenmesi ve performans ölçümü için cihaz tanımlayıcıları (Reklam Kimliği / Advertising ID), IP adresinden türetilen yaklaşık konum, uygulama etkileşimleri ve temel tanılama verilerini işleyebilir.</p>
+        <p>Daha fazla bilgi: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Gizlilik Politikası</a></p>
+
+        <h3>4. Avrupa (AEA/GDPR), Birleşik Krallık ve İsviçre Kullanıcıları</h3>
+        <p>Avrupa Ekonomik Alanı (AEA), Birleşik Krallık ve İsviçre'deki kullanıcılar için <strong>Google User Messaging Platform (UMP)</strong> kullanılır. Gerekli olduğunda reklam isteklerinden önce kullanıcı onayı sorulur. Kullanıcılar onay tercihlerini istedikleri zaman uygulama ana ekranındaki <strong>"🔒 Gizlilik Ayarları"</strong> butonundan güncelleyebilir veya geri çekebilir.</p>
+
+        <h3>5. Çocukların Gizliliği</h3>
+        <p>Vialix bilerek 13 yaş altındaki çocuklardan kişisel bilgi toplamaz. Bir ebeveyn veya vasi olarak bir çocuğun kişisel bilgi paylaştığını düşünüyorsanız bizimle iletişime geçebilirsiniz.</p>
+
+        <h3>6. Verilerin Silinmesi ve Kontrolü</h3>
+        <ul>
+          <li><strong>Oyun verileri:</strong> Android uygulama ayarlarından "Verileri Temizle" seçeneğini kullanarak veya uygulamayı kaldırarak tüm yerel oyun verilerini kalıcı olarak silebilirsiniz.</li>
+          <li><strong>Reklam Kimliği:</strong> Android cihazınızın <em>Ayarlar &gt; Google &gt; Reklamlar</em> bölümünden reklam kimliğinizi sıfırlayabilir veya silebilirsiniz.</li>
+        </ul>
+
+        <h3>7. Değişiklikler</h3>
+        <p>Bu Gizlilik Politikası zaman zaman güncellenebilir. Güncellenmiş sürüm bu sayfada yeni tarihle birlikte yayınlanır.</p>
+
+        <h3>8. İletişim</h3>
+        <p>Gizlilik politikasıyla ilgili sorularınız için: <a href="mailto:destek@munferitgame.com">destek@munferitgame.com</a></p>
+      </div>
+
+      <div id="policy-en" class="policy-content hidden">
+        <h3>1. Overview</h3>
+        <p><strong>Vialix</strong> is a color ball sort puzzle game developed by Munferit Game. We respect your privacy and keep data processing minimal.</p>
+
+        <h3>2. Local Game Data</h3>
+        <ul>
+          <li><strong>On-Device Storage Only:</strong> Your level progress, scores, power-up balances (Undo, Shuffle, Extra Tube), sound/haptics preferences, and theme selection are stored locally on your device (<code>AsyncStorage</code>) and are never sent to our servers.</li>
+          <li><strong>No Account or Sensitive Permissions:</strong> Vialix does not require an account and does not collect your name, email, phone number, precise location, or microphone audio.</li>
+        </ul>
+
+        <h3>3. Advertising &amp; Third-Party Services (Google AdMob)</h3>
+        <p>Vialix uses <strong>Google AdMob</strong> exclusively to display optional <strong>rewarded video ads</strong> that players choose to watch to earn power-ups. Google AdMob may collect and process device identifiers (such as the Advertising ID), approximate location derived from IP address, ad interaction data, and basic diagnostics to serve ads, prevent fraud, and measure performance.</p>
+        <p>Learn more: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></p>
+
+        <h3>4. European (EEA/GDPR), UK &amp; Switzerland Users</h3>
+        <p>For users in the European Economic Area (EEA), the UK, and Switzerland, Vialix uses <strong>Google's User Messaging Platform (UMP)</strong> to obtain consent where required before requesting ads. Where required, users can review or withdraw their consent at any time using the <strong>"🔒 Gizlilik Ayarları"</strong> (Privacy Settings) button on the home screen.</p>
+
+        <h3>5. Children's Privacy</h3>
+        <p>Vialix does not knowingly collect personal information from children under 13. If you believe a child has provided personal data, please contact us so we can address it.</p>
+
+        <h3>6. Data Deletion &amp; User Controls</h3>
+        <ul>
+          <li><strong>Game data:</strong> Clear the app's storage in Android settings or uninstall Vialix to permanently delete all locally saved progress.</li>
+          <li><strong>Advertising ID:</strong> You can reset or delete your Android Advertising ID via <em>Settings &gt; Google &gt; Ads</em>.</li>
+        </ul>
+
+        <h3>7. Updates</h3>
+        <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated effective date.</p>
+
+        <h3>8. Contact</h3>
+        <p>If you have any questions about this Privacy Policy, contact: <a href="mailto:destek@munferitgame.com">destek@munferitgame.com</a></p>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 Munferit Game · Vialix (<code>com.munferitgame.vialix</code>) · <a href="#privacy">Gizlilik Politikası / Privacy Policy</a>
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      var isEn = lang === 'en';
+      document.getElementById('policy-tr').classList.toggle('hidden', isEn);
+      document.getElementById('policy-en').classList.toggle('hidden', !isEn);
+      document.getElementById('btn-tr').classList.toggle('active', !isEn);
+      document.getElementById('btn-en').classList.toggle('active', isEn);
+      document.getElementById('policy-title').textContent = isEn ? 'Privacy Policy' : 'Gizlilik Politikası';
+      document.getElementById('meta-date').textContent = isEn
+        ? 'Last updated: December 21, 2026'
+        : 'Son güncelleme: 21 Aralık 2026';
+      document.documentElement.lang = isEn ? 'en' : 'tr';
+    }
+  </script>
+</body>
+</html>
