@@ -1,0 +1,210 @@
+{
+  "studio": {
+    "name": "Munferit Game",
+    "email": "munferitgame@gmail.com",
+    "website": "https://munferitgame.github.io",
+    "admobPublisherId": "pub-3223886672265792",
+    "copyrightYear": 2026,
+    "generalPolicyUpdated": {
+      "tr": "29 Aralık 2026",
+      "en": "December 29, 2026"
+    }
+  },
+  "apps": [
+    {
+      "slug": "vialix",
+      "name": "Vialix",
+      "packageId": "com.munferitgame.vialix",
+      "platform": "Android",
+      "accent": "#38BDF8",
+      "art": "vialix",
+      "tagline": {
+        "tr": "Renkleri Sırala · Zihnini Dinlendir",
+        "en": "Sort Colors · Relax Your Mind"
+      },
+      "shortDescription": {
+        "tr": "Renkli top sıralama bulmaca oyunu. Zorunlu reklam yok; reklamlar yalnızca sen istersen!",
+        "en": "Color ball sort puzzle game. No forced ads; ads appear only when you choose!"
+      },
+      "updated": {
+        "tr": "21 Aralık 2026",
+        "en": "December 21, 2026"
+      },
+      "features": [
+        {
+          "icon": "🎯",
+          "title": {
+            "tr": "Çözülebilir Bölümler",
+            "en": "Solvable Levels"
+          },
+          "description": {
+            "tr": "Tek dokunuşla akıcı kontroller ve her zaman çözülebilir şekilde üretilen renkli top bulmacaları.",
+            "en": "Smooth one-tap controls and color ball puzzles generated to always be solvable."
+          }
+        },
+        {
+          "icon": "🚫",
+          "title": {
+            "tr": "Zorunlu Reklam Yok",
+            "en": "No Forced Ads"
+          },
+          "description": {
+            "tr": "Reklamlar yalnızca sen ekstra güçlendirme hakkı kazanmak için kendi isteğinle dokunduğunda gösterilir.",
+            "en": "Ads are shown only when you voluntarily tap to earn an extra power-up."
+          }
+        },
+        {
+          "icon": "🔮",
+          "title": {
+            "tr": "Gizemli & Yılbaşı Modu",
+            "en": "Mystery & Winter Mode"
+          },
+          "description": {
+            "tr": "Kapalı renkli Gizemli Bonus bölümleri ve kar yağışlı özel Yılbaşı temasıyla keyfini katla.",
+            "en": "Enjoy hidden-color Mystery Bonus levels and a snowy winter holiday theme."
+          }
+        },
+        {
+          "icon": "🔒",
+          "title": {
+            "tr": "Hesapsız & Yerel Kayıt",
+            "en": "No Account & Local Save"
+          },
+          "description": {
+            "tr": "Üyelik gerekmez, mikrofon veya gereksiz izin istenmez. Oyun ilerlemen yalnızca cihazında saklanır.",
+            "en": "No sign-up, microphone, or unnecessary permissions required. Progress stays on your device."
+          }
+        }
+      ],
+      "privacy": {
+        "overview": {
+          "tr": "Vialix, Munferit Game tarafından geliştirilen bir renkli top sıralama bulmaca oyunudur. Gizliliğinize saygı duyuyoruz ve oyun deneyimi için yalnızca gerekli olan asgari veri işleme süreçlerini kullanıyoruz.",
+          "en": "Vialix is a color ball sort puzzle game developed by Munferit Game. We respect your privacy and keep data processing minimal."
+        },
+        "storageTech": "AsyncStorage",
+        "localData": {
+          "tr": {
+            "onDeviceTitle": "Oyun İlerlemesi ve Ayarlar (Yalnızca Cihazda):",
+            "onDeviceText": "Seviye ilerlemeniz, puanlarınız, güçlendirme (Geri Al, Karıştır, Ek Tüp) haklarınız, ses/titreşim tercihleriniz ve tema seçiminiz yalnızca cihazınızın yerel hafızasında saklanır. Bu veriler sunucularımıza gönderilmez.",
+            "noAccountTitle": "Hesap ve Hassas İzin Yok:",
+            "noAccountText": "Vialix üyelik, giriş, ad, e-posta, telefon numarası, hassas konum veya mikrofon erişimi istemez ve toplamaz."
+          },
+          "en": {
+            "onDeviceTitle": "On-Device Storage Only:",
+            "onDeviceText": "Your level progress, scores, power-up balances (Undo, Shuffle, Extra Tube), sound/haptics preferences, and theme selection are stored locally on your device and are never sent to our servers.",
+            "noAccountTitle": "No Account or Sensitive Permissions:",
+            "noAccountText": "Vialix does not require an account and does not collect your name, email, phone number, precise location, or microphone audio."
+          }
+        },
+        "ads": {
+          "tr": "Vialix, kullanıcının isteğe bağlı olarak güçlendirme kazanmak için izlediği ödüllü videoları (rewarded ads) sunmak amacıyla Google AdMob kullanır. Google AdMob, reklamların sunulması, sahtekarlığın önlenmesi ve performans ölçümü için cihaz tanımlayıcıları (Reklam Kimliği / Advertising ID), IP adresinden türetilen yaklaşık konum, uygulama etkileşimleri ve temel tanılama verilerini işleyebilir.",
+          "en": "Vialix uses Google AdMob exclusively to display optional rewarded video ads that players choose to watch to earn power-ups. Google AdMob may collect and process device identifiers (such as the Advertising ID), approximate location derived from IP address, ad interaction data, and basic diagnostics to serve ads, prevent fraud, and measure performance."
+        },
+        "hasUmpButton": true,
+        "umpButtonLabel": "🔒 Gizlilik Ayarları",
+        "eeaSection": {
+          "tr": "Avrupa Ekonomik Alanı (AEA), Birleşik Krallık ve İsviçre'deki kullanıcılar için Google User Messaging Platform (UMP) kullanılır. Gerekli olduğunda reklam isteklerinden önce kullanıcı onayı sorulur. Kullanıcılar onay tercihlerini istedikleri zaman uygulama ana ekranındaki \"🔒 Gizlilik Ayarları\" butonundan güncelleyebilir veya geri çekebilir.",
+          "en": "For users in the European Economic Area (EEA), the UK, and Switzerland, Vialix uses Google's User Messaging Platform (UMP) to obtain consent where required before requesting ads. Where required, users can review or withdraw their consent at any time using the \"🔒 Gizlilik Ayarları\" (Privacy Settings) button on the home screen."
+        },
+        "childrenMinAge": 13
+      }
+    },
+    {
+      "slug": "lexva",
+      "name": "Lexva",
+      "packageId": "com.munferitgame.lexva",
+      "platform": "Android",
+      "accent": "#10B981",
+      "art": "lexva",
+      "tagline": {
+        "tr": "Çarkı Çevir · Kelimeleri Keşfet",
+        "en": "Spin the Wheel · Discover Words"
+      },
+      "shortDescription": {
+        "tr": "1400 Türkçe bölüm ve günlük görevlerle çevrimdışı harf çarklı kelime bulmaca oyunu.",
+        "en": "Offline Turkish letter-wheel crossword puzzle game with 1400 handcrafted levels and daily quests."
+      },
+      "updated": {
+        "tr": "29 Aralık 2026",
+        "en": "December 29, 2026"
+      },
+      "features": [
+        {
+          "icon": "📚",
+          "title": {
+            "tr": "1400 Türkçe Bölüm",
+            "en": "1400 Turkish Levels"
+          },
+          "description": {
+            "tr": "3–4 harfli kolay başlangıçtan 6–7 harfli ustalık bölümlerine uzanan akıcı zorluk eğrisi ve 100'lü bölüm grupları.",
+            "en": "Smooth progression from 3–4 letter starters to 6–7 letter mastery puzzles organized in 100-level chapters."
+          }
+        },
+        {
+          "icon": "🗓️",
+          "title": {
+            "tr": "Günlük Görevler & Bonus Kavanozu",
+            "en": "Daily Quests & Bonus Jar"
+          },
+          "description": {
+            "tr": "Her gün için benzersiz bulmaca görevleri ve ızgara dışındaki geçerli kelimelerle ekstra puan kazandıran bonus kavanozu.",
+            "en": "Unique daily crossword challenges plus a bonus word jar that rewards valid extra words."
+          }
+        },
+        {
+          "icon": "🎁",
+          "title": {
+            "tr": "İsteğe Bağlı Ödüllü Reklamlar",
+            "en": "Optional Rewarded Ads"
+          },
+          "description": {
+            "tr": "Zorunlu reklam yok; reklamlar yalnızca ipucu, kelime açma veya takviye kazanmak istediğinde gösterilir.",
+            "en": "No forced ads; ads appear only when you choose to watch one for hints or boosts."
+          }
+        },
+        {
+          "icon": "📴",
+          "title": {
+            "tr": "Çevrimdışı & Hesapsız Kayıt",
+            "en": "Offline & No Account"
+          },
+          "description": {
+            "tr": "Üyelik gerekmez; bölüm ilerlemen, temaların ve puanların yalnızca cihazında yerel olarak saklanır.",
+            "en": "No account needed; progress, themes, and scores are stored locally on your device."
+          }
+        }
+      ],
+      "privacy": {
+        "overview": {
+          "tr": "Lexva, Munferit Game tarafından geliştirilen çevrimdışı Türkçe harf çarklı çengel bulmaca oyunudur. Gizliliğinize saygı duyuyoruz ve yalnızca oyun deneyimi ile isteğe bağlı ödüllü reklamlar için gereken asgari verileri işliyoruz.",
+          "en": "Lexva is an offline Turkish letter-wheel crossword puzzle game developed by Munferit Game. We respect your privacy and keep data processing limited to what is necessary for gameplay and optional rewarded ads."
+        },
+        "storageTech": "SharedPreferences",
+        "localData": {
+          "tr": {
+            "onDeviceTitle": "Oyun İlerlemesi ve Ayarlar (Yalnızca Cihazda):",
+            "onDeviceText": "Seviye ilerlemeniz, günlük görev kayıtlarınız, bonus kelimeleriniz, puan bakiyeniz, ipucu/güçlendirme haklarınız ve tema seçiminiz yalnızca cihazınızın yerel hafızasında saklanır. Bu veriler sunucularımıza gönderilmez.",
+            "noAccountTitle": "Hesap ve Hassas İzin Yok:",
+            "noAccountText": "Lexva üyelik, giriş, ad, e-posta, telefon numarası, hassas konum veya mikrofon erişimi istemez ve toplamaz."
+          },
+          "en": {
+            "onDeviceTitle": "On-Device Storage Only:",
+            "onDeviceText": "Your level progress, daily quest records, bonus words, score balance, hint/power-up balances, and theme selection are stored locally on your device and are never sent to our servers.",
+            "noAccountTitle": "No Account or Sensitive Permissions:",
+            "noAccountText": "Lexva does not require an account and does not collect your name, email, phone number, precise location, or microphone audio."
+          }
+        },
+        "ads": {
+          "tr": "Lexva, kullanıcının isteğe bağlı olarak ipucu veya ek hak kazanmak için izlediği ödüllü videoları (rewarded ads) sunmak amacıyla Google AdMob SDK'sını kullanır. Google AdMob; reklam gösterimi, sıklık sınırlama, ölçümleme ve sahtekarlığı önleme amacıyla cihaz tanımlayıcıları (Reklam Kimliği / Advertising ID), IP adresinden türetilen yaklaşık konum, uygulama etkileşimleri ve temel tanılama verilerini işleyebilir.",
+          "en": "Lexva uses the Google AdMob SDK exclusively to serve optional rewarded video ads that players choose to watch to earn hints or extra rewards. Google AdMob may collect and process device identifiers (such as the Advertising ID), approximate location derived from IP address, ad interaction data, and basic diagnostics to serve ads, cap frequency, measure performance, and prevent fraud."
+        },
+        "hasUmpButton": false,
+        "eeaSection": {
+          "tr": "Avrupa Ekonomik Alanı (AEA), Birleşik Krallık ve İsviçre'deki kullanıcılar dahil tüm oyuncular, reklam kişiselleştirme tercihlerini Android cihazlarında Ayarlar > Google > Reklamlar bölümünden ve Google Reklam Ayarları üzerinden yönetebilir, reklam kimliğini sıfırlayabilir veya silebilir.",
+          "en": "All players, including users in the European Economic Area (EEA), the UK, and Switzerland, can manage ad personalization preferences via Android Settings > Google > Ads and Google Ad Settings, and may reset or delete their Advertising ID at any time."
+        },
+        "childrenMinAge": 13
+      }
+    }
+  ]
+}

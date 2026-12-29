@@ -1,0 +1,10 @@
+{
+  "name": "munferitgame-github-io",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Munferit Game developer portal, shared app-ads.txt, and per-app static privacy policy generator for GitHub Pages.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  }
+}
