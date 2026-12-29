@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lexva — Gizlilik Politikası | Munferit Game</title>
+  <meta name="description" content="1400 Türkçe bölüm ve günlük görevlerle çevrimdışı harf çarklı kelime bulmaca oyunu." />
+  <style>
+    :root {
+      --bg-dark: #0B1221;
+      --bg-indigo: #1C1A42;
+      --card: rgba(22, 32, 54, 0.86);
+      --card-hover: rgba(28, 41, 69, 0.94);
+      --border: rgba(56, 189, 248, 0.22);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --accent: #10B981;
+      --cyan: #38BDF8;
+      --green: #10B981;
+      --amber: #F59E0B;
+      --purple: #A855F7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(56, 189, 248, 0.14), transparent 40%),
+        radial-gradient(circle at 12% 35%, rgba(168, 85, 247, 0.14), transparent 42%),
+        radial-gradient(circle at 85% 85%, rgba(16, 185, 129, 0.10), transparent 38%),
+        linear-gradient(180deg, var(--bg-indigo) 0%, var(--bg-dark) 55%, #070C17 100%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 20px 56px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--cyan), var(--green));
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
+    }
+
+    .nav-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: #CBD5E1;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+    }
+
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .breadcrumb a {
+      color: #7DD3FC;
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    header.hero {
+      text-align: center;
+      padding: 28px 16px 26px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #BAE6FD;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 999px;
+      padding: 5px 14px;
+      margin-bottom: 16px;
+    }
+
+    .art-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 6vw, 3.4rem);
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: #FFFFFF;
+      text-shadow: 0 8px 30px rgba(56, 189, 248, 0.25);
+    }
+
+    .tagline {
+      margin-top: 8px;
+      font-size: 1.08rem;
+      color: #CBD5E1;
+      font-weight: 500;
+      max-width: 660px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-actions {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.94rem;
+      padding: 11px 22px;
+      border-radius: 12px;
+      transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #10B981, #059669);
+      color: #052E16;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+    }
+
+    .btn-sm {
+      font-size: 0.86rem;
+      padding: 8px 15px;
+      border-radius: 10px;
+    }
+
+    .section-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 26px 0 14px;
+    }
+
+    .section-heading h2 {
+      font-size: 1.4rem;
+      color: #FFFFFF;
+    }
+
+    .section-heading span {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+
+    .app-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .app-card:hover {
+      transform: translateY(-2px);
+      background: var(--card-hover);
+      border-color: rgba(125, 211, 252, 0.45);
+    }
+
+    .app-card-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .app-icon-box {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 6px;
+    }
+
+    .app-card-title h3 {
+      font-size: 1.25rem;
+      color: #FFFFFF;
+      margin-bottom: 2px;
+    }
+
+    .pkg-pill {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.74rem;
+      color: #CBD5E1;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 999px;
+      padding: 2px 9px;
+    }
+
+    .app-tagline {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #E2E8F0;
+      margin-top: 10px;
+    }
+
+    .app-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .app-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin: 22px 0 38px;
+    }
+
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .feature-icon {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    .feature-card h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+      color: #F1F5F9;
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    section.privacy-card {
+      background: var(--card);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 20px;
+      padding: 26px 24px;
+      margin-top: 20px;
+    }
+
+    .privacy-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .privacy-header h2 {
+      font-size: 1.35rem;
+      color: #FFFFFF;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #082F49;
+    }
+
+    .meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .policy-content h3 {
+      font-size: 1.02rem;
+      color: #E2E8F0;
+      margin: 18px 0 6px;
+    }
+
+    .policy-content p,
+    .policy-content li {
+      font-size: 0.94rem;
+      color: #CBD5E1;
+      margin-bottom: 8px;
+    }
+
+    .policy-content ul {
+      padding-left: 20px;
+    }
+
+    .policy-content a {
+      color: #7DD3FC;
+      text-decoration: underline;
+    }
+
+    .policy-content code,
+    .meta code,
+    footer code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86em;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      padding: 1px 5px;
+      border-radius: 6px;
+      color: #E2E8F0;
+    }
+
+    .info-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 22px;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      font-size: 0.9rem;
+      color: #CBD5E1;
+    }
+
+    .info-strip a {
+      color: #7DD3FC;
+      text-decoration: underline;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: #93C5FD;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @keyframes floatBall {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .float-ball {
+      animation: floatBall 2.4s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="topbar" aria-label="Üst menü">
+      <a class="brand" href="../index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Munferit Game</span>
+      </a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a class="nav-link" href="../index.html">
+            <span data-lang="tr">← Ana Sayfa</span>
+            <span data-lang="en" class="hidden">← Home</span>
+          </a>
+          <a class="nav-link" href="./index.html">
+            <span data-lang="tr">Tüm Politikalar</span>
+            <span data-lang="en" class="hidden">All Policies</span>
+          </a>
+          <a class="nav-link" href="../app-ads.txt">app-ads.txt</a>
+        </div>
+        <div class="lang-toggle" role="tablist" aria-label="Dil / Language">
+          <button id="btn-tr" class="lang-btn active" type="button" onclick="setLang('tr')">Türkçe</button>
+          <button id="btn-en" class="lang-btn" type="button" onclick="setLang('en')">English</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="breadcrumb">
+      <a href="../index.html">Munferit Game</a>
+      <span>/</span>
+      <a href="./index.html">
+        <span data-lang="tr">Gizlilik Politikaları</span>
+        <span data-lang="en" class="hidden">Privacy Policies</span>
+      </a>
+      <span>/</span>
+      <span>Lexva</span>
+    </div>
+
+    <header class="hero">
+      <div class="badge">Munferit Game · Android</div>
+
+      <div class="art-wrap">
+        <svg width="210" height="145" viewBox="0 0 210 145" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="lxTileGreen" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#34D399"/>
+          <stop offset="100%" stop-color="#059669"/>
+        </linearGradient>
+        <linearGradient id="lxTileCyan" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#7DD3FC"/>
+          <stop offset="100%" stop-color="#0284C7"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Mini Crossword Grid (Left) -->
+      <g transform="translate(18, 22)">
+        <rect x="0" y="0" width="28" height="28" rx="6" fill="url(#lxTileGreen)"/>
+        <rect x="32" y="0" width="28" height="28" rx="6" fill="url(#lxTileCyan)"/>
+        <rect x="64" y="0" width="28" height="28" rx="6" fill="url(#lxTileGreen)"/>
+        <rect x="32" y="32" width="28" height="28" rx="6" fill="rgba(30,41,59,0.9)" stroke="#38BDF8" stroke-width="1.5"/>
+        <rect x="0" y="64" width="28" height="28" rx="6" fill="rgba(30,41,59,0.9)" stroke="#475569" stroke-width="1.5"/>
+        <rect x="32" y="64" width="28" height="28" rx="6" fill="url(#lxTileGreen)"/>
+        <rect x="64" y="64" width="28" height="28" rx="6" fill="rgba(30,41,59,0.9)" stroke="#10B981" stroke-width="1.5"/>
+
+        <text x="14" y="20" text-anchor="middle" fill="#052E16" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800">L</text>
+        <text x="46" y="20" text-anchor="middle" fill="#082F49" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800">E</text>
+        <text x="78" y="20" text-anchor="middle" fill="#052E16" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800">X</text>
+        <text x="46" y="52" text-anchor="middle" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800">V</text>
+        <text x="14" y="84" text-anchor="middle" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800">K</text>
+        <text x="46" y="84" text-anchor="middle" fill="#052E16" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800">A</text>
+        <text x="78" y="84" text-anchor="middle" fill="#A7F3D0" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800">Z</text>
+      </g>
+
+      <!-- Letter Wheel (Right) -->
+      <g transform="translate(154, 72)">
+        <circle cx="0" cy="0" r="44" fill="rgba(15,23,42,0.85)" stroke="rgba(56,189,248,0.45)" stroke-width="2.5"/>
+        <path d="M0 -24 L21 -12 L21 12 L0 24 L-21 12" stroke="#10B981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.65"/>
+        <circle cx="0" cy="-24" r="12" fill="url(#lxTileCyan)"/>
+        <circle cx="23" cy="-8" r="12" fill="rgba(30,41,59,0.95)" stroke="#94A3B8" stroke-width="1.5"/>
+        <circle cx="15" cy="21" r="12" fill="url(#lxTileGreen)"/>
+        <circle cx="-15" cy="21" r="12" fill="rgba(30,41,59,0.95)" stroke="#94A3B8" stroke-width="1.5"/>
+        <circle cx="-23" cy="-8" r="12" fill="url(#lxTileGreen)"/>
+
+        <text x="0" y="-19" text-anchor="middle" fill="#082F49" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="800">L</text>
+        <text x="23" y="-3" text-anchor="middle" fill="#F8FAFC" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="800">E</text>
+        <text x="15" y="26" text-anchor="middle" fill="#052E16" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="800">X</text>
+        <text x="-15" y="26" text-anchor="middle" fill="#F8FAFC" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="800">V</text>
+        <text x="-23" y="-3" text-anchor="middle" fill="#052E16" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="800">A</text>
+      </g>
+    </svg>
+      </div>
+
+      <h1>LEXVA</h1>
+      <p class="tagline">
+        <span data-lang="tr">Çarkı Çevir · Kelimeleri Keşfet</span>
+        <span data-lang="en" class="hidden">Spin the Wheel · Discover Words</span>
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#privacy" onclick="setLang('tr')">Gizlilik Politikası</a>
+        <a class="btn btn-secondary" href="#privacy" onclick="setLang('en')">Privacy Policy (EN)</a>
+      </div>
+    </header>
+
+    <div class="features">
+      
+      <div class="feature-card">
+        <div class="feature-icon">📚</div>
+        <h3>
+          <span data-lang="tr">1400 Türkçe Bölüm</span>
+          <span data-lang="en" class="hidden">1400 Turkish Levels</span>
+        </h3>
+        <p>
+          <span data-lang="tr">3–4 harfli kolay başlangıçtan 6–7 harfli ustalık bölümlerine uzanan akıcı zorluk eğrisi ve 100&#39;lü bölüm grupları.</span>
+          <span data-lang="en" class="hidden">Smooth progression from 3–4 letter starters to 6–7 letter mastery puzzles organized in 100-level chapters.</span>
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🗓️</div>
+        <h3>
+          <span data-lang="tr">Günlük Görevler &amp; Bonus Kavanozu</span>
+          <span data-lang="en" class="hidden">Daily Quests &amp; Bonus Jar</span>
+        </h3>
+        <p>
+          <span data-lang="tr">Her gün için benzersiz bulmaca görevleri ve ızgara dışındaki geçerli kelimelerle ekstra puan kazandıran bonus kavanozu.</span>
+          <span data-lang="en" class="hidden">Unique daily crossword challenges plus a bonus word jar that rewards valid extra words.</span>
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🎁</div>
+        <h3>
+          <span data-lang="tr">İsteğe Bağlı Ödüllü Reklamlar</span>
+          <span data-lang="en" class="hidden">Optional Rewarded Ads</span>
+        </h3>
+        <p>
+          <span data-lang="tr">Zorunlu reklam yok; reklamlar yalnızca ipucu, kelime açma veya takviye kazanmak istediğinde gösterilir.</span>
+          <span data-lang="en" class="hidden">No forced ads; ads appear only when you choose to watch one for hints or boosts.</span>
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📴</div>
+        <h3>
+          <span data-lang="tr">Çevrimdışı &amp; Hesapsız Kayıt</span>
+          <span data-lang="en" class="hidden">Offline &amp; No Account</span>
+        </h3>
+        <p>
+          <span data-lang="tr">Üyelik gerekmez; bölüm ilerlemen, temaların ve puanların yalnızca cihazında yerel olarak saklanır.</span>
+          <span data-lang="en" class="hidden">No account needed; progress, themes, and scores are stored locally on your device.</span>
+        </p>
+      </div>
+    </div>
+
+    <section id="privacy" class="privacy-card">
+      <div class="privacy-header">
+        <h2>
+          <span data-lang="tr">Gizlilik Politikası</span>
+          <span data-lang="en" class="hidden">Privacy Policy</span>
+        </h2>
+        <span class="pkg-pill">com.munferitgame.lexva</span>
+      </div>
+
+      <p class="meta">
+        <strong>Lexva</strong> (<code>com.munferitgame.lexva</code>) · <strong>Munferit Game</strong><br />
+        <span data-lang="tr">Son güncelleme: 29 Aralık 2026</span>
+        <span data-lang="en" class="hidden">Last updated: December 29, 2026</span>
+      </p>
+
+      <div data-lang="tr" class="policy-content">
+        <h3>1. Genel Bilgi</h3>
+        <p>Lexva, Munferit Game tarafından geliştirilen çevrimdışı Türkçe harf çarklı çengel bulmaca oyunudur. Gizliliğinize saygı duyuyoruz ve yalnızca oyun deneyimi ile isteğe bağlı ödüllü reklamlar için gereken asgari verileri işliyoruz.</p>
+
+        <h3>2. Toplanan ve Yerel Olarak Saklanan Veriler</h3>
+        <ul>
+          <li><strong>Oyun İlerlemesi ve Ayarlar (Yalnızca Cihazda):</strong> Seviye ilerlemeniz, günlük görev kayıtlarınız, bonus kelimeleriniz, puan bakiyeniz, ipucu/güçlendirme haklarınız ve tema seçiminiz yalnızca cihazınızın yerel hafızasında saklanır. Bu veriler sunucularımıza gönderilmez. (<code>SharedPreferences</code>)</li>
+          <li><strong>Hesap ve Hassas İzin Yok:</strong> Lexva üyelik, giriş, ad, e-posta, telefon numarası, hassas konum veya mikrofon erişimi istemez ve toplamaz.</li>
+        </ul>
+
+        <h3>3. Reklamlar ve Üçüncü Taraf Hizmetleri (Google AdMob)</h3>
+        <p>Lexva, kullanıcının isteğe bağlı olarak ipucu veya ek hak kazanmak için izlediği ödüllü videoları (rewarded ads) sunmak amacıyla Google AdMob SDK&#39;sını kullanır. Google AdMob; reklam gösterimi, sıklık sınırlama, ölçümleme ve sahtekarlığı önleme amacıyla cihaz tanımlayıcıları (Reklam Kimliği / Advertising ID), IP adresinden türetilen yaklaşık konum, uygulama etkileşimleri ve temel tanılama verilerini işleyebilir.</p>
+        <p>Daha fazla bilgi: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Gizlilik Politikası</a> · <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google Reklam Teknolojileri</a></p>
+
+        <h3>4. Reklam Tercihleri ve Bölgesel Haklar (AEA/GDPR)</h3>
+        <p>Avrupa Ekonomik Alanı (AEA), Birleşik Krallık ve İsviçre&#39;deki kullanıcılar dahil tüm oyuncular, reklam kişiselleştirme tercihlerini Android cihazlarında Ayarlar &gt; Google &gt; Reklamlar bölümünden ve Google Reklam Ayarları üzerinden yönetebilir, reklam kimliğini sıfırlayabilir veya silebilir.</p>
+
+        <h3>5. Çocukların Gizliliği</h3>
+        <p>Lexva bilerek 13 yaş altındaki çocuklardan kişisel bilgi toplamaz. Bir ebeveyn veya vasi olarak bir çocuğun kişisel bilgi paylaştığını düşünüyorsanız bizimle iletişime geçebilirsiniz.</p>
+
+        <h3>6. Verilerin Silinmesi ve Kontrolü</h3>
+        <ul>
+          <li><strong>Oyun verileri:</strong> Android uygulama ayarlarından "Verileri Temizle" seçeneğini kullanarak veya uygulamayı kaldırarak tüm yerel oyun verilerini kalıcı olarak silebilirsiniz.</li>
+          <li><strong>Reklam Kimliği:</strong> Android cihazınızın <em>Ayarlar &gt; Google &gt; Reklamlar</em> bölümünden reklam kimliğinizi sıfırlayabilir veya silebilirsiniz.</li>
+        </ul>
+
+        <h3>7. Değişiklikler</h3>
+        <p>Bu Gizlilik Politikası zaman zaman güncellenebilir. Güncellenmiş sürüm bu sayfada yeni tarihle birlikte yayınlanır.</p>
+
+        <h3>8. İletişim</h3>
+        <p>Gizlilik politikasıyla ilgili sorularınız için: <a href="mailto:munferitgame@gmail.com">munferitgame@gmail.com</a></p>
+      </div>
+
+      <div data-lang="en" class="policy-content hidden">
+        <h3>1. Overview</h3>
+        <p>Lexva is an offline Turkish letter-wheel crossword puzzle game developed by Munferit Game. We respect your privacy and keep data processing limited to what is necessary for gameplay and optional rewarded ads.</p>
+
+        <h3>2. Local Game Data</h3>
+        <ul>
+          <li><strong>On-Device Storage Only:</strong> Your level progress, daily quest records, bonus words, score balance, hint/power-up balances, and theme selection are stored locally on your device and are never sent to our servers. (<code>SharedPreferences</code>)</li>
+          <li><strong>No Account or Sensitive Permissions:</strong> Lexva does not require an account and does not collect your name, email, phone number, precise location, or microphone audio.</li>
+        </ul>
+
+        <h3>3. Advertising &amp; Third-Party Services (Google AdMob)</h3>
+        <p>Lexva uses the Google AdMob SDK exclusively to serve optional rewarded video ads that players choose to watch to earn hints or extra rewards. Google AdMob may collect and process device identifiers (such as the Advertising ID), approximate location derived from IP address, ad interaction data, and basic diagnostics to serve ads, cap frequency, measure performance, and prevent fraud.</p>
+        <p>Learn more: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a> · <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google Advertising Technologies</a></p>
+
+        <h3>4. Ad Preferences &amp; Regional Rights (EEA/GDPR)</h3>
+        <p>All players, including users in the European Economic Area (EEA), the UK, and Switzerland, can manage ad personalization preferences via Android Settings &gt; Google &gt; Ads and Google Ad Settings, and may reset or delete their Advertising ID at any time.</p>
+
+        <h3>5. Children's Privacy</h3>
+        <p>Lexva does not knowingly collect personal information from children under 13. If you believe a child has provided personal data, please contact us so we can address it.</p>
+
+        <h3>6. Data Deletion &amp; User Controls</h3>
+        <ul>
+          <li><strong>Game data:</strong> Clear the app's storage in Android settings or uninstall Lexva to permanently delete all locally saved progress.</li>
+          <li><strong>Advertising ID:</strong> You can reset or delete your Android Advertising ID via <em>Settings &gt; Google &gt; Ads</em>.</li>
+        </ul>
+
+        <h3>7. Updates</h3>
+        <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated effective date.</p>
+
+        <h3>8. Contact</h3>
+        <p>If you have any questions about this Privacy Policy, contact: <a href="mailto:munferitgame@gmail.com">munferitgame@gmail.com</a></p>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 Munferit Game · Lexva (<code>com.munferitgame.lexva</code>) · <a href="../index.html">Ana Sayfa</a> · <a href="./index.html">Tüm Politikalar</a> · <a href="../app-ads.txt">app-ads.txt</a>
+    </footer>
+  </div>
+  
+    <script>
+      function setLang(lang) {
+        var isEn = lang === 'en';
+        document.querySelectorAll('[data-lang="tr"]').forEach(function (el) {
+          el.classList.toggle('hidden', isEn);
+        });
+        document.querySelectorAll('[data-lang="en"]').forEach(function (el) {
+          el.classList.toggle('hidden', !isEn);
+        });
+        var btnTr = document.getElementById('btn-tr');
+        var btnEn = document.getElementById('btn-en');
+        if (btnTr) btnTr.classList.toggle('active', !isEn);
+        if (btnEn) btnEn.classList.toggle('active', isEn);
+        document.documentElement.lang = isEn ? 'en' : 'tr';
+      }
+
+      (function initLang() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          if (params.get('lang') === 'en') {
+            setLang('en');
+          }
+        } catch (e) {
+          // Ignore URL parsing errors
+        }
+      })();
+    </script>
+  
+</body>
+</html>
